@@ -1,0 +1,86 @@
+{
+  "pluginAlias": "WaterFurnaceAuroraWebLink",
+  "pluginType": "platform",
+  "singular": true,
+  "schema": {
+    "type": "object",
+    "required": ["brokerUrl", "devices"],
+    "properties": {
+      "name": {
+        "title": "Platform name",
+        "type": "string",
+        "default": "WaterFurnace Aurora"
+      },
+      "brokerUrl": {
+        "title": "MQTT broker URL",
+        "type": "string",
+        "pattern": "^mqtts?://[^/@?#]+/?$",
+        "description": "mqtt://raspberrypi.local:1883 or mqtts://broker:8883. Put credentials in the fields below, not in the URL."
+      },
+      "username": { "title": "MQTT username", "type": "string" },
+      "password": { "title": "MQTT password", "type": "string" },
+      "caFile": {
+        "title": "TLS CA certificate file",
+        "type": "string",
+        "description": "Optional absolute path on the Homebridge host; requires mqtts://. Certificate verification stays enabled."
+      },
+      "topicRoot": {
+        "title": "Homie root topic",
+        "type": "string",
+        "default": "homie",
+        "pattern": "^[a-z0-9]+(?:[a-z0-9/-]*[a-z0-9])?$"
+      },
+      "displayUnits": {
+        "title": "Default temperature display units",
+        "type": "string",
+        "enum": ["C", "F"],
+        "default": "C"
+      },
+      "devices": {
+        "title": "Aurora devices",
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": ["id"],
+          "properties": {
+            "id": {
+              "title": "Device ID",
+              "type": "string",
+              "pattern": "^aurora-[a-z0-9]+(?:-[a-z0-9]+)*$",
+              "description": "Copy the aurora- device ID from MQTT Explorer, without the homie/ prefix."
+            },
+            "name": { "title": "Device name override", "type": "string" },
+            "fans": { "title": "Expose zone fan requests", "type": "boolean", "default": true },
+            "humidity": { "title": "Expose system humidity sensor", "type": "boolean", "default": true },
+            "humidityName": { "title": "System humidity name override", "type": "string" },
+            "zones": {
+              "title": "Zone overrides",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["id"],
+                "properties": {
+                  "id": { "title": "Zone ID", "type": "string", "pattern": "^zone[1-9][0-9]*$" },
+                  "name": { "title": "HomeKit zone name", "type": "string" },
+                  "enabled": { "title": "Expose this zone", "type": "boolean", "default": true }
+                }
+              },
+              "description": "All advertised zones are discovered. Use overrides to rename or disable specific zones."
+            }
+          }
+        }
+      }
+    }
+  },
+  "form": [
+    "name",
+    "brokerUrl",
+    "username",
+    { "key": "password", "type": "password" },
+    "caFile",
+    "topicRoot",
+    "displayUnits",
+    "devices"
+  ]
+}

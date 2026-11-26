@@ -1,0 +1,55 @@
+{
+  "name": "homebridge-waterfurnace-auroraweblink",
+  "displayName": "WaterFurnace Aurora Web Link",
+  "version": "0.1.0",
+  "description": "HomeKit zone thermostats, fan requests, and humidity from the WaterFurnace Aurora Homie MQTT bridge.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "config.schema.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "homebridge-plugin",
+    "waterfurnace",
+    "aurora",
+    "mqtt",
+    "homie"
+  ],
+  "license": "MIT",
+  "author": "petertuton",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/petertuton/homebridge-waterfurnace-auroraweblink.git"
+  },
+  "homepage": "https://github.com/petertuton/homebridge-waterfurnace-auroraweblink#readme",
+  "bugs": {
+    "url": "https://github.com/petertuton/homebridge-waterfurnace-auroraweblink/issues"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.0.0 || ^26.0.0",
+    "homebridge": "^2.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
+    "lint": "eslint . --max-warnings=0",
+    "test": "node --test tests/*.test.ts",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "mqtt": "^5.10.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.5",
+    "aedes": "^1.2.0",
+    "eslint": "^9.39.5",
+    "homebridge": "^2.5.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.73.0"
+  }
+}
